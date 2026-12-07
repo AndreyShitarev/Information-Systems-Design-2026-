@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1820" height="1510" viewBox="0 0 1820 1510"><title>Логическая модель данных системы закупок</title><rect width="1820" height="1510" fill="white"/><g font-family="Arial, sans-serif" fill="#18232d" font-size="24"><text x="910" y="55" font-size="32" text-anchor="middle">Логическая модель данных системы закупок (ERD)</text>
+<g fill="none" stroke="#18232d" stroke-width="2.5"><path d="M500 225 H670"/><path d="M1120 235 H1320"/><path d="M1120 345 H1320"/><path d="M1535 530 V720"/><path d="M900 400 V1100"/><path d="M1320 830 H1200 V1010 H1030 V1100"/><path d="M1535 1020 V1180"/><path d="M1320 950 H915 Q900 928 885 950 H600 V1050 H285 V1100"/></g>
+<rect x='70' y='140' width='430' height='150' fill='white' stroke='#18232d' stroke-width='2.5'/><rect x='70' y='140' width='430' height='52' fill='#eef1f4' stroke='#18232d' stroke-width='2.5'/><text x='285' y='175' text-anchor='middle' font-size='27'>Подразделение</text>
+<text x='88' y='228'>PK id_подразделения</text>
+<text x='88' y='260'>Название</text>
+<rect x='670' y='140' width='450' height='260' fill='white' stroke='#18232d' stroke-width='2.5'/><rect x='670' y='140' width='450' height='52' fill='#eef1f4' stroke='#18232d' stroke-width='2.5'/><text x='895' y='175' text-anchor='middle' font-size='27'>Сотрудник</text>
+<text x='688' y='228'>PK id_сотрудника</text>
+<text x='688' y='260'>ФИО</text>
+<text x='688' y='292'>FK id_подразделения</text>
+<text x='688' y='324'>Роль</text>
+<rect x='1320' y='140' width='430' height='390' fill='white' stroke='#18232d' stroke-width='2.5'/><rect x='1320' y='140' width='430' height='52' fill='#eef1f4' stroke='#18232d' stroke-width='2.5'/><text x='1535' y='175' text-anchor='middle' font-size='27'>Заявка</text>
+<text x='1338' y='228'>PK id_заявки</text>
+<text x='1338' y='260'>FK id_автора</text>
+<text x='1338' y='292'>FK id_ответственного</text>
+<text x='1338' y='324'>Состояние</text>
+<text x='1338' y='356'>Дата создания</text>
+<text x='1338' y='388'>Дата получения</text>
+<text x='1338' y='420'>Дата закрытия</text>
+<rect x='1320' y='720' width='430' height='300' fill='white' stroke='#18232d' stroke-width='2.5'/><rect x='1320' y='720' width='430' height='52' fill='#eef1f4' stroke='#18232d' stroke-width='2.5'/><text x='1535' y='755' text-anchor='middle' font-size='27'>Версия заявки</text>
+<text x='1338' y='808'>PK id_версии</text>
+<text x='1338' y='840'>FK id_заявки</text>
+<text x='1338' y='872'>Номер версии</text>
+<text x='1338' y='904'>Обоснование</text>
+<text x='1338' y='936'>Итоговая сумма</text>
+<text x='1338' y='968'>Требуемый срок</text>
+<rect x='670' y='1100' width='450' height='320' fill='white' stroke='#18232d' stroke-width='2.5'/><rect x='670' y='1100' width='450' height='52' fill='#eef1f4' stroke='#18232d' stroke-width='2.5'/><text x='895' y='1135' text-anchor='middle' font-size='27'>Решение</text>
+<text x='688' y='1188'>PK id_решения</text>
+<text x='688' y='1220'>FK id_версии</text>
+<text x='688' y='1252'>FK id_сотрудника</text>
+<text x='688' y='1284'>Этап: руководитель / бюджет</text>
+<text x='688' y='1316'>Решение: да / возврат / отказ</text>
+<text x='688' y='1348'>Дата решения</text>
+<text x='688' y='1380'>Причина</text>
+<rect x='1320' y='1180' width='430' height='260' fill='white' stroke='#18232d' stroke-width='2.5'/><rect x='1320' y='1180' width='430' height='52' fill='#eef1f4' stroke='#18232d' stroke-width='2.5'/><text x='1535' y='1215' text-anchor='middle' font-size='27'>Позиция закупки</text>
+<text x='1338' y='1268'>PK id_позиции</text>
+<text x='1338' y='1300'>FK id_версии</text>
+<text x='1338' y='1332'>Наименование</text>
+<text x='1338' y='1364'>Количество</text>
+<text x='1338' y='1396'>Цена за единицу</text>
+<rect x='70' y='1100' width='430' height='260' fill='white' stroke='#18232d' stroke-width='2.5'/><rect x='70' y='1100' width='430' height='52' fill='#eef1f4' stroke='#18232d' stroke-width='2.5'/><text x='285' y='1135' text-anchor='middle' font-size='27'>Документ</text>
+<text x='88' y='1188'>PK id_документа</text>
+<text x='88' y='1220'>FK id_версии</text>
+<text x='88' y='1252'>Название</text>
+<text x='88' y='1284'>Тип документа</text>
+<text x='88' y='1316'>Ссылка на файл</text>
+<g font-size="21"><text x="518" y="212">1</text><text x="604" y="212">0..*</text><text x="585" y="255" text-anchor="middle">включает</text><text x="1138" y="220">1</text><text x="1254" y="220">0..*</text><text x="1220" y="268" text-anchor="middle">автор</text><text x="1138" y="331">1</text><text x="1254" y="331">0..*</text><text x="1220" y="378" text-anchor="middle">ответственный</text><text x="1554" y="562">1</text><text x="1554" y="700">1..*</text><text x="1510" y="625" text-anchor="end">имеет версии</text><text x="918" y="432">1</text><text x="918" y="1080">0..*</text><text x="875" y="740" text-anchor="end">принимает</text><text x="875" y="769" text-anchor="end">решения</text><text x="1281" y="812">1</text><text x="1048" y="1080">0..*</text><text x="1180" y="885" text-anchor="end">согласуется</text><text x="1554" y="1052">1</text><text x="1554" y="1160">1..*</text><text x="1510" y="1110" text-anchor="end">содержит</text><text x="1280" y="981">1</text><text x="302" y="1080">0..*</text><text x="620" y="1026">имеет документы</text></g>
+</g></svg>

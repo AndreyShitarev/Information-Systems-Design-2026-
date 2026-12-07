@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Practice4" targetNamespace="urn:practice4:procurement">
+  <bpmn:collaboration id="Collaboration_Vector">
+    <bpmn:participant id="Participant_Vector" name="ООО «Вектор»" processRef="to_be_refined" />
+  </bpmn:collaboration>
+  <bpmn:process id="to_be_refined" name="Уточненный процесс закупки TO-BE" isExecutable="false">
+    <bpmn:documentation>Уточненная модель на основе Practice 2/diagrams/to-be.bpmn. Решения относятся к текущей версии заявки. После уточнения сохраняется новая версия и повторяются оба согласования. Перед заказом бухгалтер учитывает согласованную сумму в Excel. Поставка выполняется до подтверждения получения. Оплата проходит вне Pyrus.</bpmn:documentation>
+    <bpmn:startEvent id="Start" name="Потребность">
+      <bpmn:outgoing>F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Submit" name="Сотрудник:&#xA;подать заявку">
+      <bpmn:incoming>F01</bpmn:incoming>
+      <bpmn:outgoing>F02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Register" name="Pyrus: проверить поля,&#xA;сохранить новую версию,&#xA;назначить руководителя">
+      <bpmn:documentation>При первом обращении регистрируется версия 1; после исправления создается следующая версия. Предыдущие версии и решения сохраняются, для новой требуются новые одобрения.</bpmn:documentation>
+      <bpmn:incoming>F02</bpmn:incoming>
+      <bpmn:incoming>F15</bpmn:incoming>
+      <bpmn:outgoing>F03</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Review" name="Руководитель:&#xA;согласовать версию">
+      <bpmn:incoming>F03</bpmn:incoming>
+      <bpmn:outgoing>F04</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="LeaderDecision" name="Решение руководителя">
+      <bpmn:incoming>F04</bpmn:incoming>
+      <bpmn:outgoing>F05</bpmn:outgoing>
+      <bpmn:outgoing>F06</bpmn:outgoing>
+      <bpmn:outgoing>F07</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Budget" name="Бухгалтер:&#xA;проверить бюджет в Excel&#xA;и записать решение">
+      <bpmn:documentation>Бухгалтер проверяет Excel с учетом ранее согласованных сумм, учитывает одобренную сумму до заказа и записывает в Pyrus одобрение, возврат или отказ.</bpmn:documentation>
+      <bpmn:incoming>F05</bpmn:incoming>
+      <bpmn:outgoing>F08</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="BudgetDecision" name="Решение по бюджету">
+      <bpmn:incoming>F08</bpmn:incoming>
+      <bpmn:outgoing>F09</bpmn:outgoing>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="PurchaseCheck" name="Закупщик: проверить&#xA;предмет и сумму">
+      <bpmn:incoming>F09</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Changed" name="Предмет или сумма изменились?">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="Order" name="Закупщик:&#xA;оформить заказ">
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Pay" name="Бухгалтер:&#xA;оплатить вне Pyrus">
+      <bpmn:incoming>F16</bpmn:incoming>
+      <bpmn:outgoing>F17</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:userTask id="Record" name="Закупщик, бухгалтер:&#xA;записать состояние&#xA;и документы">
+      <bpmn:documentation>Закупщик сохраняет данные заказа и документы; бухгалтер фиксирует результат оплаты. Эти сведения доступны в истории заявки.</bpmn:documentation>
+      <bpmn:incoming>F17</bpmn:incoming>
+      <bpmn:outgoing>F18</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Confirm" name="Сотрудник:&#xA;подтвердить получение">
+      <bpmn:documentation>Сотрудник подтверждает фактическое получение товара или услуги после выполнения поставки.</bpmn:documentation>
+      <bpmn:incoming>F18</bpmn:incoming>
+      <bpmn:outgoing>F19</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Close" name="Закупщик:&#xA;закрыть заявку">
+      <bpmn:incoming>F19</bpmn:incoming>
+      <bpmn:outgoing>F20</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Finalize" name="Pyrus: сохранить&#xA;закрытие и уведомить&#xA;сотрудника">
+      <bpmn:incoming>F20</bpmn:incoming>
+      <bpmn:outgoing>F21</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Success" name="Заявка закрыта">
+      <bpmn:incoming>F21</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="Clarify" name="Сотрудник:&#xA;исправить заявку">
+      <bpmn:incoming>F06</bpmn:incoming>
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Reject" name="Pyrus: записать отказ&#xA;и уведомить сотрудника">
+      <bpmn:incoming>F07</bpmn:incoming>
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F22</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Denied" name="Отказ">
+      <bpmn:incoming>F22</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F01" sourceRef="Start" targetRef="Submit" name=""></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F02" sourceRef="Submit" targetRef="Register" name=""></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F03" sourceRef="Register" targetRef="Review" name=""></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F04" sourceRef="Review" targetRef="LeaderDecision" name=""></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F05" sourceRef="LeaderDecision" targetRef="Budget" name="Одобрено">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">решение руководителя = одобрено</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F06" sourceRef="LeaderDecision" targetRef="Clarify" name="Уточнить">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">решение руководителя = возврат</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F07" sourceRef="LeaderDecision" targetRef="Reject" name="Отказать">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">решение руководителя = отказ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F08" sourceRef="Budget" targetRef="BudgetDecision" name=""></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F09" sourceRef="BudgetDecision" targetRef="PurchaseCheck" name="Одобрено">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">решение бухгалтера = одобрено</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F10" sourceRef="BudgetDecision" targetRef="Clarify" name="Пересмотреть">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">решение бухгалтера = возврат</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F11" sourceRef="BudgetDecision" targetRef="Reject" name="Отказать">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">решение бухгалтера = отказ</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F12" sourceRef="PurchaseCheck" targetRef="Changed" name=""></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F13" sourceRef="Changed" targetRef="Order" name="Нет">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">предмет и сумма соответствуют согласованной версии</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F14" sourceRef="Changed" targetRef="Clarify" name="Да">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">предмет или сумма изменены до заказа</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F15" sourceRef="Clarify" targetRef="Register" name="Новая версия"></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F16" sourceRef="Order" targetRef="Pay" name=""></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F17" sourceRef="Pay" targetRef="Record" name=""></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F18" sourceRef="Record" targetRef="Confirm" name=""></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F19" sourceRef="Confirm" targetRef="Close" name=""></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F20" sourceRef="Close" targetRef="Finalize" name=""></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F21" sourceRef="Finalize" targetRef="Success" name=""></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F22" sourceRef="Reject" targetRef="Denied" name=""></bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Refined">
+    <bpmndi:BPMNPlane id="Plane_Refined" bpmnElement="Collaboration_Vector">
+      <bpmndi:BPMNShape id="Shape_Pool" bpmnElement="Participant_Vector" isHorizontal="true">
+        <dc:Bounds x="60" y="70" width="1680" height="2350" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start">
+        <dc:Bounds x="878" y="88" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="946" y="83" width="230" height="65" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Submit" bpmnElement="Submit">
+        <dc:Bounds x="720" y="190" width="360" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Register" bpmnElement="Register">
+        <dc:Bounds x="720" y="340" width="360" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Review" bpmnElement="Review">
+        <dc:Bounds x="720" y="510" width="360" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_LeaderDecision" bpmnElement="LeaderDecision" isMarkerVisible="true">
+        <dc:Bounds x="870" y="650" width="60" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1100" y="594" width="360" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Budget" bpmnElement="Budget">
+        <dc:Bounds x="720" y="770" width="360" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_BudgetDecision" bpmnElement="BudgetDecision" isMarkerVisible="true">
+        <dc:Bounds x="870" y="920" width="60" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1100" y="982" width="360" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_PurchaseCheck" bpmnElement="PurchaseCheck">
+        <dc:Bounds x="720" y="1050" width="360" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Changed" bpmnElement="Changed" isMarkerVisible="true">
+        <dc:Bounds x="870" y="1190" width="60" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1100" y="1147" width="360" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Order" bpmnElement="Order">
+        <dc:Bounds x="720" y="1320" width="360" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pay" bpmnElement="Pay">
+        <dc:Bounds x="720" y="1480" width="360" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Record" bpmnElement="Record">
+        <dc:Bounds x="720" y="1640" width="360" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Confirm" bpmnElement="Confirm">
+        <dc:Bounds x="720" y="1820" width="360" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Close" bpmnElement="Close">
+        <dc:Bounds x="720" y="1980" width="360" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Finalize" bpmnElement="Finalize">
+        <dc:Bounds x="720" y="2140" width="360" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Success" bpmnElement="Success">
+        <dc:Bounds x="876" y="2326" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="806" y="2386" width="230" height="65" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Clarify" bpmnElement="Clarify">
+        <dc:Bounds x="160" y="800" width="340" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Reject" bpmnElement="Reject">
+        <dc:Bounds x="1330" y="800" width="340" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Denied" bpmnElement="Denied">
+        <dc:Bounds x="1476" y="1076" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1406" y="1136" width="230" height="65" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F01" bpmnElement="F01">
+        <di:waypoint x="900" y="132" />
+        <di:waypoint x="900" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F02" bpmnElement="F02">
+        <di:waypoint x="900" y="280" />
+        <di:waypoint x="900" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F03" bpmnElement="F03">
+        <di:waypoint x="900" y="450" />
+        <di:waypoint x="900" y="510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F04" bpmnElement="F04">
+        <di:waypoint x="900" y="600" />
+        <di:waypoint x="900" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F05" bpmnElement="F05">
+        <di:waypoint x="900" y="710" />
+        <di:waypoint x="900" y="770" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="905" y="725" width="150" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F06" bpmnElement="F06">
+        <di:waypoint x="870" y="680" />
+        <di:waypoint x="590" y="680" />
+        <di:waypoint x="590" y="830" />
+        <di:waypoint x="500" y="830" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="605" y="632" width="150" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F07" bpmnElement="F07">
+        <di:waypoint x="930" y="680" />
+        <di:waypoint x="1250" y="680" />
+        <di:waypoint x="1250" y="830" />
+        <di:waypoint x="1330" y="830" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1105" y="632" width="150" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F08" bpmnElement="F08">
+        <di:waypoint x="900" y="870" />
+        <di:waypoint x="900" y="920" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F09" bpmnElement="F09">
+        <di:waypoint x="900" y="980" />
+        <di:waypoint x="900" y="1050" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="905" y="997" width="150" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F10" bpmnElement="F10">
+        <di:waypoint x="870" y="950" />
+        <di:waypoint x="550" y="950" />
+        <di:waypoint x="550" y="870" />
+        <di:waypoint x="500" y="870" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="575" y="905" width="150" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F11" bpmnElement="F11">
+        <di:waypoint x="930" y="950" />
+        <di:waypoint x="1200" y="950" />
+        <di:waypoint x="1200" y="875" />
+        <di:waypoint x="1330" y="875" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1045" y="905" width="150" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F12" bpmnElement="F12">
+        <di:waypoint x="900" y="1140" />
+        <di:waypoint x="900" y="1190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F13" bpmnElement="F13">
+        <di:waypoint x="900" y="1250" />
+        <di:waypoint x="900" y="1320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="885" y="1271" width="150" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F14" bpmnElement="F14">
+        <di:waypoint x="870" y="1220" />
+        <di:waypoint x="510" y="1220" />
+        <di:waypoint x="510" y="900" />
+        <di:waypoint x="500" y="900" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="575" y="1175" width="150" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F15" bpmnElement="F15">
+        <di:waypoint x="160" y="855" />
+        <di:waypoint x="125" y="855" />
+        <di:waypoint x="125" y="395" />
+        <di:waypoint x="720" y="395" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="225" y="352" width="150" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F16" bpmnElement="F16">
+        <di:waypoint x="900" y="1410" />
+        <di:waypoint x="900" y="1480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F17" bpmnElement="F17">
+        <di:waypoint x="900" y="1570" />
+        <di:waypoint x="900" y="1640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F18" bpmnElement="F18">
+        <di:waypoint x="900" y="1750" />
+        <di:waypoint x="900" y="1820" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F19" bpmnElement="F19">
+        <di:waypoint x="900" y="1910" />
+        <di:waypoint x="900" y="1980" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F20" bpmnElement="F20">
+        <di:waypoint x="900" y="2070" />
+        <di:waypoint x="900" y="2140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F21" bpmnElement="F21">
+        <di:waypoint x="900" y="2240" />
+        <di:waypoint x="900" y="2326" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F22" bpmnElement="F22">
+        <di:waypoint x="1500" y="910" />
+        <di:waypoint x="1500" y="1076" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
