@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2480" viewBox="0 0 1800 2480">
+  <title>Уточненный процесс закупки TO-BE BPMN 2.0</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#18232d" />
+    </marker>
+  </defs>
+  <rect width="1800" height="2480" fill="white" />
+  <g font-family="Arial, sans-serif" fill="#18232d" font-size="24">
+    <text x="900" y="43" text-anchor="middle" font-size="32">Уточненный процесс закупки TO-BE (BPMN 2.0)</text>
+    <rect x="60" y="70" width="1680" height="2350" fill="none" stroke="#18232d" stroke-width="2.3" />
+    <path d="M100 70 V2420" stroke="#18232d" stroke-width="2" />
+    <text x="86" y="1245" text-anchor="middle" transform="rotate(-90 86 1245)">ООО «Вектор»</text>
+    <path d="M900 132 L900 190" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <path d="M900 280 L900 340" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <path d="M900 450 L900 510" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <path d="M900 600 L900 650" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <path d="M900 710 L900 770" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <text x="980" y="748" text-anchor="middle" font-size="22">Одобрено</text>
+    <path d="M870 680 L590 680 L590 830 L500 830" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <text x="680" y="655" text-anchor="middle" font-size="22">Уточнить</text>
+    <path d="M930 680 L1250 680 L1250 830 L1330 830" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <text x="1180" y="655" text-anchor="middle" font-size="22">Отказать</text>
+    <path d="M900 870 L900 920" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <path d="M900 980 L900 1050" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <text x="980" y="1020" text-anchor="middle" font-size="22">Одобрено</text>
+    <path d="M870 950 L550 950 L550 870 L500 870" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <text x="650" y="928" text-anchor="middle" font-size="22">Пересмотреть</text>
+    <path d="M930 950 L1200 950 L1200 875 L1330 875" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <text x="1120" y="928" text-anchor="middle" font-size="22">Отказать</text>
+    <path d="M900 1140 L900 1190" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <path d="M900 1250 L900 1320" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <text x="960" y="1294" text-anchor="middle" font-size="22">Нет</text>
+    <path d="M870 1220 L510 1220 L510 900 L500 900" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <text x="650" y="1198" text-anchor="middle" font-size="22">Да</text>
+    <path d="M160 855 L125 855 L125 395 L720 395" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <text x="300" y="375" text-anchor="middle" font-size="22">Новая версия</text>
+    <path d="M900 1410 L900 1480" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <path d="M900 1570 L900 1640" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <path d="M900 1750 L900 1820" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <path d="M900 1910 L900 1980" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <path d="M900 2070 L900 2140" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <path d="M900 2240 L900 2326" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <path d="M1500 910 L1500 1076" fill="none" stroke="#18232d" stroke-width="2.2" marker-end="url(#arrow)" />
+    <circle cx="900" cy="110" r="22" fill="white" stroke="#18232d" stroke-width="2.2" />
+    <text x="960" y="118">Потребность</text>
+    <rect x="720" y="190" width="360" height="90" rx="13" fill="white" stroke="#18232d" stroke-width="2.3" />
+    <g fill="none" stroke="#18232d" stroke-width="1.8">
+      <circle cx="742" cy="206" r="5" />
+      <path d="M733 223 V215 Q742 207 751 215 V223 Z" />
+    </g>
+    <text x="900" y="227.5" text-anchor="middle" font-size="23">Сотрудник:</text>
+    <text x="900" y="258.5" text-anchor="middle" font-size="23">подать заявку</text>
+    <rect x="720" y="340" width="360" height="110" rx="13" fill="#e9f2fa" stroke="#18232d" stroke-width="2.3" />
+    <g fill="none" stroke="#18232d" stroke-width="1.8">
+      <circle cx="742" cy="362" r="8" />
+      <circle cx="742" cy="362" r="3" />
+      <path d="M742 348 V354 M742 370 V376 M728 362 H734 M750 362 H756 M732 352 L736 356 M748 368 L752 372 M732 372 L736 368 M748 356 L752 352" />
+    </g>
+    <text x="900" y="372" text-anchor="middle" font-size="23">Pyrus: проверить поля,</text>
+    <text x="900" y="403" text-anchor="middle" font-size="23">сохранить новую версию,</text>
+    <text x="900" y="434" text-anchor="middle" font-size="23">назначить руководителя</text>
+    <rect x="720" y="510" width="360" height="90" rx="13" fill="white" stroke="#18232d" stroke-width="2.3" />
+    <g fill="none" stroke="#18232d" stroke-width="1.8">
+      <circle cx="742" cy="526" r="5" />
+      <path d="M733 543 V535 Q742 527 751 535 V543 Z" />
+    </g>
+    <text x="900" y="547.5" text-anchor="middle" font-size="23">Руководитель:</text>
+    <text x="900" y="578.5" text-anchor="middle" font-size="23">согласовать версию</text>
+    <path d="M900 650 L930 680 L900 710 L870 680 Z" fill="white" stroke="#18232d" stroke-width="2.4" />
+    <path d="M890 670 L910 690 M910 670 L890 690" stroke="#18232d" stroke-width="2.6" />
+    <rect x="720" y="770" width="360" height="100" rx="13" fill="white" stroke="#18232d" stroke-width="2.3" />
+    <g fill="none" stroke="#18232d" stroke-width="1.8">
+      <circle cx="742" cy="786" r="5" />
+      <path d="M733 803 V795 Q742 787 751 795 V803 Z" />
+    </g>
+    <path d="M900 920 L930 950 L900 980 L870 950 Z" fill="white" stroke="#18232d" stroke-width="2.4" />
+    <path d="M890 940 L910 960 M910 940 L890 960" stroke="#18232d" stroke-width="2.6" />
+    <rect x="720" y="1050" width="360" height="90" rx="13" fill="white" stroke="#18232d" stroke-width="2.3" />
+    <g fill="none" stroke="#18232d" stroke-width="1.8">
+      <circle cx="742" cy="1066" r="5" />
+      <path d="M733 1083 V1075 Q742 1067 751 1075 V1083 Z" />
+    </g>
+    <text x="900" y="1087.5" text-anchor="middle" font-size="23">Закупщик: проверить</text>
+    <text x="900" y="1118.5" text-anchor="middle" font-size="23">предмет и сумму</text>
+    <path d="M900 1190 L930 1220 L900 1250 L870 1220 Z" fill="white" stroke="#18232d" stroke-width="2.4" />
+    <path d="M890 1210 L910 1230 M910 1210 L890 1230" stroke="#18232d" stroke-width="2.6" />
+    <rect x="720" y="1320" width="360" height="90" rx="13" fill="#fff5e9" stroke="#18232d" stroke-width="2.3" />
+    <path d="M735 1353 L728 1340 Q729 1335 733 1340 L737 1344 V1330 Q740 1326 743 1330 V1339 H751 Q756 1339 755 1345 L752 1354 Z" fill="none" stroke="#18232d" stroke-width="1.8" />
+    <text x="900" y="1357.5" text-anchor="middle" font-size="23">Закупщик:</text>
+    <text x="900" y="1388.5" text-anchor="middle" font-size="23">оформить заказ</text>
+    <rect x="720" y="1480" width="360" height="90" rx="13" fill="#fff5e9" stroke="#18232d" stroke-width="2.3" />
+    <path d="M735 1513 L728 1500 Q729 1495 733 1500 L737 1504 V1490 Q740 1486 743 1490 V1499 H751 Q756 1499 755 1505 L752 1514 Z" fill="none" stroke="#18232d" stroke-width="1.8" />
+    <text x="900" y="1517.5" text-anchor="middle" font-size="23">Бухгалтер:</text>
+    <text x="900" y="1548.5" text-anchor="middle" font-size="23">оплатить вне Pyrus</text>
+    <rect x="720" y="1640" width="360" height="110" rx="13" fill="white" stroke="#18232d" stroke-width="2.3" />
+    <g fill="none" stroke="#18232d" stroke-width="1.8">
+      <circle cx="742" cy="1656" r="5" />
+      <path d="M733 1673 V1665 Q742 1657 751 1665 V1673 Z" />
+    </g>
+    <text x="900" y="1672" text-anchor="middle" font-size="23">Закупщик, бухгалтер:</text>
+    <text x="900" y="1703" text-anchor="middle" font-size="23">записать состояние</text>
+    <text x="900" y="1734" text-anchor="middle" font-size="23">и документы</text>
+    <rect x="720" y="1820" width="360" height="90" rx="13" fill="white" stroke="#18232d" stroke-width="2.3" />
+    <g fill="none" stroke="#18232d" stroke-width="1.8">
+      <circle cx="742" cy="1836" r="5" />
+      <path d="M733 1853 V1845 Q742 1837 751 1845 V1853 Z" />
+    </g>
+    <text x="900" y="1857.5" text-anchor="middle" font-size="23">Сотрудник:</text>
+    <text x="900" y="1888.5" text-anchor="middle" font-size="23">подтвердить получение</text>
+    <rect x="720" y="1980" width="360" height="90" rx="13" fill="white" stroke="#18232d" stroke-width="2.3" />
+    <g fill="none" stroke="#18232d" stroke-width="1.8">
+      <circle cx="742" cy="1996" r="5" />
+      <path d="M733 2013 V2005 Q742 1997 751 2005 V2013 Z" />
+    </g>
+    <text x="900" y="2017.5" text-anchor="middle" font-size="23">Закупщик:</text>
+    <text x="900" y="2048.5" text-anchor="middle" font-size="23">закрыть заявку</text>
+    <rect x="720" y="2140" width="360" height="100" rx="13" fill="#e9f2fa" stroke="#18232d" stroke-width="2.3" />
+    <g fill="none" stroke="#18232d" stroke-width="1.8">
+      <circle cx="742" cy="2162" r="8" />
+      <circle cx="742" cy="2162" r="3" />
+      <path d="M742 2148 V2154 M742 2170 V2176 M728 2162 H734 M750 2162 H756 M732 2152 L736 2156 M748 2168 L752 2172 M732 2172 L736 2168 M748 2156 L752 2152" />
+    </g>
+    <circle cx="900" cy="2350" r="24" fill="white" stroke="#18232d" stroke-width="4" />
+    <text x="900" y="2414" text-anchor="middle">Заявка закрыта</text>
+    <rect x="160" y="800" width="340" height="110" rx="13" fill="white" stroke="#18232d" stroke-width="2.3" />
+    <g fill="none" stroke="#18232d" stroke-width="1.8">
+      <circle cx="182" cy="816" r="5" />
+      <path d="M173 833 V825 Q182 817 191 825 V833 Z" />
+    </g>
+    <text x="330" y="847.5" text-anchor="middle" font-size="23">Сотрудник:</text>
+    <text x="330" y="878.5" text-anchor="middle" font-size="23">исправить заявку</text>
+    <rect x="1330" y="800" width="340" height="110" rx="13" fill="#e9f2fa" stroke="#18232d" stroke-width="2.3" />
+    <g fill="none" stroke="#18232d" stroke-width="1.8">
+      <circle cx="1352" cy="822" r="8" />
+      <circle cx="1352" cy="822" r="3" />
+      <path d="M1352 808 V814 M1352 830 V836 M1338 822 H1344 M1360 822 H1366 M1342 812 L1346 816 M1358 828 L1362 832 M1342 832 L1346 828 M1358 816 L1362 812" />
+    </g>
+    <text x="1500" y="847.5" text-anchor="middle" font-size="23">Pyrus: записать отказ</text>
+    <text x="1500" y="878.5" text-anchor="middle" font-size="23">и уведомить сотрудника</text>
+    <circle cx="1500" cy="1100" r="24" fill="white" stroke="#18232d" stroke-width="4" />
+    <text x="1500" y="1164" text-anchor="middle">Отказ</text>
+    <text x="900" y="797" text-anchor="middle" font-size="23">Бухгалтер:</text>
+    <text x="900" y="828" text-anchor="middle" font-size="23">проверить бюджет в Excel</text>
+    <text x="900" y="859" text-anchor="middle" font-size="23">и записать решение</text>
+    <text x="900" y="2167" text-anchor="middle" font-size="23">Pyrus: сохранить</text>
+    <text x="900" y="2198" text-anchor="middle" font-size="23">закрытие и уведомить</text>
+    <text x="900" y="2229" text-anchor="middle" font-size="23">сотрудника</text>
+    <text x="1100" y="617" font-size="23">Решение руководителя</text>
+    <text x="1100" y="1005" font-size="23">Решение по бюджету</text>
+    <text x="1100" y="1170" font-size="23">Предмет или сумма изменились?</text>
+  </g>
+</svg>
